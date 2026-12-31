@@ -62,6 +62,7 @@ enum class TextId : std::size_t {
     SignInAgain,
     StillFetching,
     GenerationIncompatible,
+    EggCannotTransfer,
     BankBoxLoading,
     SlotUnavailable,
     FetchingOccupant,

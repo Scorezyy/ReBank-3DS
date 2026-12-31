@@ -47,6 +47,7 @@ public:
     std::size_t currentBox() const;
     std::uint8_t gameGeneration() const;
     bool canImportPokemon(const PokemonPayload& payload) const;
+    bool isStrandedEgg(const PokemonPayload& payload) const;
     bool clearSlot(std::size_t box, std::size_t slot);
     bool writePokemon(std::size_t box, std::size_t slot, const PokemonPayload& payload);
     PartySlots readParty() const;

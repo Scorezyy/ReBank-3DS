@@ -176,7 +176,16 @@ std::size_t SaveAdapter::partyCount() const {
 }
 
 bool SaveAdapter::canImportPokemon(const PokemonPayload& payload) const {
-    return save_ && payload.known() && PokemonTransfer::canConvert(payload.format, gameGeneration());
+    return save_ && payload.known() && PokemonTransfer::canConvert(payload.format, gameGeneration())
+        && !isStrandedEgg(payload);
+}
+
+bool SaveAdapter::isStrandedEgg(const PokemonPayload& payload) const {
+    if (!save_ || !payload.known() || PokemonTransfer::canTransferEgg(payload.format, gameGeneration())) {
+        return false;
+    }
+    const auto pokemon = parsePayload(payload, "egg check");
+    return pokemon && pokemon->egg();
 }
 
 template <typename Edit>

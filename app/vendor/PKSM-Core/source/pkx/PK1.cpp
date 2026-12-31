@@ -33,6 +33,7 @@
 #include "pkx/PK7.hpp"
 #include "pkx/PK8.hpp"
 #include "sav/Sav.hpp"
+#include "GameBoyToG3.hpp"
 #include "utils/crypto.hpp"
 #include "utils/endian.hpp"
 #include "utils/flagUtil.hpp"
@@ -94,45 +95,23 @@ namespace pksm
 
     std::unique_ptr<PK3> PK1::convertToG3(Sav& save) const
     {
-        if (auto pk7 = convertToG7(save))
-        {
-            if (auto pk6 = pk7->convertToG6(save))
-            {
-                if (auto pk5 = pk6->convertToG5(save))
-                {
-                    if (auto pk4 = pk5->convertToG4(save))
-                    {
-                        return pk4->convertToG3(save);
-                    }
-                }
-            }
-        }
-        return nullptr;
+        return internal::gameBoyToG3(*this, save, Generation::THREE);
     }
 
     std::unique_ptr<PK4> PK1::convertToG4(Sav& save) const
     {
-        if (auto pk7 = convertToG7(save))
+        if (auto pk3 = internal::gameBoyToG3(*this, save, Generation::FOUR))
         {
-            if (auto pk6 = pk7->convertToG6(save))
-            {
-                if (auto pk5 = pk6->convertToG5(save))
-                {
-                    return pk5->convertToG4(save);
-                }
-            }
+            return pk3->convertToG4(save);
         }
         return nullptr;
     }
 
     std::unique_ptr<PK5> PK1::convertToG5(Sav& save) const
     {
-        if (auto pk7 = convertToG7(save))
+        if (auto pk3 = internal::gameBoyToG3(*this, save, Generation::FIVE))
         {
-            if (auto pk6 = pk7->convertToG6(save))
-            {
-                return pk6->convertToG5(save);
-            }
+            return pk3->convertToG5(save);
         }
         return nullptr;
     }
@@ -171,21 +150,23 @@ namespace pksm
         pk7->metLocation(0x753D);
         pk7->gender(gender());
         pk7->nicknamed(false);
-        pk7->otName(japanese ? StringUtils::fixJapaneseNameTransporter(transferOT(save.language()))
-                             : transferOT(save.language()));
+        pk7->otName(japanese ? StringUtils::fixJapaneseNameTransporter(transferOT(japanese ? Language::JPN : save.language()))
+                             : transferOT(japanese ? Language::JPN : save.language()));
 
         pk7->currentHandler(PKXHandler::NonOT);
         pk7->htName(save.otName());
         pk7->htGender(save.gender());
 
-        pk7->consoleRegion(save.consoleRegion());
-        pk7->country(save.country());
-        pk7->region(save.subRegion());
+        // Virtual Console games are region locked, so Japanese Pokemon keep a Japanese origin
+        const Language newLanguage = japanese ? Language::JPN : save.language();
+        pk7->consoleRegion(japanese ? 0 : save.consoleRegion());
+        pk7->country(japanese ? 1 : save.country());
+        pk7->region(japanese ? 0 : save.subRegion());
         pk7->geoCountry(0, save.country());
         pk7->geoRegion(0, save.subRegion());
 
         pk7->healPP();
-        pk7->language(save.language());
+        pk7->language(newLanguage);
         pk7->nickname(species().localize(pk7->language()));
 
         pk7->otFriendship(PersonalSMUSUM::baseFriendship(u16(species())));

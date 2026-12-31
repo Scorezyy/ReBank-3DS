@@ -61,6 +61,7 @@ constexpr Translation build() {
     text[at(TextId::PokemonSwapped)] = "{0} swapped.";
     text[at(TextId::SignInAgain)] = "Please sign in again.";
     text[at(TextId::StillFetching)] = "Still fetching {0}...";
+    text[at(TextId::EggCannotTransfer)] = "Eggs cannot move to a newer game. Hatch it first.";
     text[at(TextId::GenerationIncompatible)] = "Gen {0} cannot enter Gen {1}.";
     text[at(TextId::BankBoxLoading)] = "This bank box is still loading.";
     text[at(TextId::SlotUnavailable)] = "This game's boxes only have {0} slots.";

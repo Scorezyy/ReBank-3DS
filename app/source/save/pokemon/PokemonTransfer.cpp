@@ -9,14 +9,30 @@
 #include <sav/Sav.hpp>
 
 #include <array>
+#include <string>
+#include <string_view>
 
 namespace PokemonTransfer {
 
 namespace {
+constexpr std::uint8_t Gen3Format = 3;
+constexpr std::uint8_t FirstMixedCaseFormat = 5;
+
 constexpr std::array<pksm::Generation, 8> GenerationsByFormat{
     pksm::Generation::UNUSED, pksm::Generation::ONE, pksm::Generation::TWO, pksm::Generation::THREE,
     pksm::Generation::FOUR, pksm::Generation::FIVE, pksm::Generation::SIX, pksm::Generation::SEVEN
 };
+
+// Gen 5 spells Farfetch'd with a plain apostrophe, later games with a typographic one.
+std::string speciesName(const pksm::PKX& pokemon, int format) {
+    constexpr std::string_view Typographic = "\u2019";
+    std::string name = pokemon.species().localize(pokemon.language());
+    const std::size_t position = name.find(Typographic);
+    if (format == FirstMixedCaseFormat && position != std::string::npos) {
+        name.replace(position, Typographic.size(), "'");
+    }
+    return name;
+}
 }
 
 std::uint8_t pokemonFormat(pksm::Generation generation) {
@@ -47,13 +63,18 @@ bool canConvert(std::uint8_t sourceFormat, std::uint8_t targetFormat) {
     return sourceFormat < targetFormat && targetFormat != 1;
 }
 
+bool canTransferEgg(std::uint8_t sourceFormat, std::uint8_t targetFormat) {
+    return sourceFormat == targetFormat || sourceFormat == Gen3Format;
+}
+
 std::unique_ptr<pksm::PKX> convertForSave(
     const pksm::PKX& source,
     std::uint8_t sourceFormat,
     std::uint8_t targetGeneration,
     pksm::Sav& save
 ) {
-    if (sourceFormat == targetGeneration || !canConvert(sourceFormat, targetGeneration)) {
+    if (sourceFormat == targetGeneration || !canConvert(sourceFormat, targetGeneration)
+        || (source.egg() && !canTransferEgg(sourceFormat, targetGeneration))) {
         return nullptr;
     }
     std::unique_ptr<pksm::PKX> converted;
@@ -65,8 +86,8 @@ std::unique_ptr<pksm::PKX> convertForSave(
         case 7: converted = source.convertToG7(save); break;
         default: return nullptr;
     }
-    if (converted && !converted->nicknamed()) {
-        converted->nickname(converted->species().localize(converted->language()));
+    if (converted && targetGeneration >= FirstMixedCaseFormat && !converted->nicknamed()) {
+        converted->nickname(speciesName(*converted, targetGeneration));
         converted->refreshChecksum();
     }
     return converted;

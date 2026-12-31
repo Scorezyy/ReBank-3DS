@@ -874,12 +874,12 @@ namespace pksm::internal
     // No differences between SM and SWSH
 
     constexpr std::array<std::pair<pksm::Move, u8>, 3> PPDiff_G6 = {
-        {{pksm::Move::Submission, 25}, {pksm::Move::LeechLife, 15},
-         {pksm::Move::Synchronoise, 15}}
+        {{pksm::Move::Submission, 20}, {pksm::Move::LeechLife, 15},
+         {pksm::Move::Synchronoise, 10}}
     };
 
     constexpr std::array<std::pair<pksm::Move, u8>, 18> PPDiff_G5 = {
-        {{pksm::Move::SwordsDance, 30}, {pksm::Move::VineWhip, 15}, {pksm::Move::JumpKick, 25},
+        {{pksm::Move::SwordsDance, 30}, {pksm::Move::VineWhip, 15}, {pksm::Move::JumpKick, 10},
          {pksm::Move::Submission, 25}, {pksm::Move::Growth, 40}, {pksm::Move::Minimize, 20},
          {pksm::Move::Barrier, 30}, {pksm::Move::SkullBash, 15}, {pksm::Move::LeechLife, 15},
          {pksm::Move::AcidArmor, 40}, {pksm::Move::Thief, 10}, {pksm::Move::RockTomb, 10},
@@ -901,7 +901,7 @@ namespace pksm::internal
 
     // no pp difference in Gen I and II moves until Gen IV
     constexpr std::array<std::pair<pksm::Move, u8>, 25> PPDiff_G123 = {
-        {{pksm::Move::SwordsDance, 30}, {pksm::Move::VineWhip, 15}, {pksm::Move::JumpKick, 25},
+        {{pksm::Move::SwordsDance, 30}, {pksm::Move::VineWhip, 10}, {pksm::Move::JumpKick, 25},
          {pksm::Move::Thrash, 20}, {pksm::Move::Submission, 25}, {pksm::Move::Absorb, 20},
          {pksm::Move::MegaDrain, 10}, {pksm::Move::Growth, 40}, {pksm::Move::PetalDance, 20},
          {pksm::Move::Recover, 20}, {pksm::Move::Minimize, 20}, {pksm::Move::Barrier, 30},

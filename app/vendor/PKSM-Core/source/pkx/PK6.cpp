@@ -1454,6 +1454,7 @@ namespace pksm
         pk7->geoRegion(0, save.subRegion());
 
         pk7->currentHandler(PKXHandler::NonOT);
+        pk7->healPP();
 
         pk7->refreshChecksum();
         return pk7;

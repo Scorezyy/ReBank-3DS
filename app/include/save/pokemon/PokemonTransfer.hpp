@@ -19,6 +19,9 @@ pksm::Generation generationFromFormat(std::uint8_t format);
 
 bool canConvert(std::uint8_t sourceFormat, std::uint8_t targetFormat);
 
+/// Newer games reject eggs from older ones; only Gen 3 eggs hatch on the way up.
+bool canTransferEgg(std::uint8_t sourceFormat, std::uint8_t targetFormat);
+
 std::unique_ptr<pksm::PKX> convertForSave(
     const pksm::PKX& source,
     std::uint8_t sourceFormat,

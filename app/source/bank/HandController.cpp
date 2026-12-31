@@ -58,8 +58,10 @@ void HandController::drop() {
     const StorageAddress address = session_.focusedAddress();
     const std::size_t slot = session_.focusedSlot;
     if (address.isInSave() && !session_.saveAdapter.canImportPokemon(hand.payload)) {
-        context_.status = context_.text.format(TextId::GenerationIncompatible,
-            {std::to_string(hand.payload.format), std::to_string(session_.saveAdapter.gameGeneration())});
+        context_.status = session_.saveAdapter.isStrandedEgg(hand.payload)
+            ? context_.text.get(TextId::EggCannotTransfer)
+            : context_.text.format(TextId::GenerationIncompatible,
+                {std::to_string(hand.payload.format), std::to_string(session_.saveAdapter.gameGeneration())});
         return;
     }
     if (!storage_.slots().loaded(address)) {

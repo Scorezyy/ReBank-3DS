@@ -876,6 +876,7 @@ namespace pksm
             }
         }
         pk4->fixMoves();
+        pk4->healPP();
 
         pk4->refreshChecksum();
         return pk4;

@@ -1347,6 +1347,7 @@ namespace pksm
         }
 
         pk6->fixMoves();
+        pk6->healPP();
 
         std::u16string toFix = StringUtils::UTF8toUCS2(pk6->otName());
         fixString(toFix);
